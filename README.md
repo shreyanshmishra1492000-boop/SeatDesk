@@ -6,7 +6,7 @@ SeatDesk is a full-stack intercity bus booking and operations platform for passe
 
 | Resource | Link |
 |---|---|
-| Live Web Client | https://seatdesk-1.onrender.com |
+| Live Web Client | https://seat-desk-pi.vercel.app |
 | Live Backend API | https://seatdesk-backend.onrender.com |
 | Interactive Swagger Docs | https://seatdesk-backend.onrender.com/docs |
 | Evaluation Repository (`main`) | https://github.com/shreyanshmishra1492000-boop/SeatDesk/tree/main |
