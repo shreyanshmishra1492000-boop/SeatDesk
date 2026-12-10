@@ -1,8 +1,8 @@
 const API_BASE =
-  window.location.hostname === "localhost" ||
-  window.location.hostname === "127.0.0.1"
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? "http://127.0.0.1:8000"
-    : "https://seatdesk-backend.onrender.com";
+    : "https://onrender.com";
+
 
 function fetchTrips(params) {
   const query = ["origin", "destination", "max_fare"]
