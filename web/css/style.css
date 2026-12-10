@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem max(1.25rem, calc((100% - 1100px) / 2));
+  color: #fff;
+  background: #173b67;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+main {
+  width: min(1100px, calc(100% - 2.5rem));
+  margin: 2rem auto;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+input {
+  min-width: 150px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #bac6d5;
+  border-radius: 0.4rem;
+  color: #111827;
+  background-color: #ffffff;
+  font: inherit;
+}
+
+#login-form input {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+input:focus {
+  border-color: #2563a6;
+  outline: 2px solid #b9d8fa;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #1769aa;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #105687;
+}
+
+#search-form {
+  padding: 1rem;
+  border: 1px solid #dce4ee;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+#message {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+  color: #334155;
+}
+
+#trip-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.trip-card {
+  padding: 1.1rem;
+  border: 1px solid #dce4ee;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 32 51 / 6%);
+}
+
+.trip-card h3 {
+  margin: 0 0 0.75rem;
+  color: #173b67;
+}
+
+.trip-card p {
+  margin: 0.45rem 0;
+}
+
+.trip-card .book-btn {
+  margin-top: 0.6rem;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px dashed #bac6d5;
+  border-radius: 0.6rem;
+  color: #526174;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .navbar,
+  main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar form,
+  #search-form {
+    width: 100%;
+  }
+
+  .navbar input,
+  #search-form input {
+    flex: 1 1 100%;
+  }
+}
