@@ -1,3 +1,4 @@
+import os
 import time
 
 from fastapi import Depends, FastAPI, HTTPException, Query
@@ -24,9 +25,14 @@ from seed_data import DESK_NOW
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="SeatDesk")
+allow_origins = ["http://localhost:5500"]
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "").strip()
+if FRONTEND_ORIGIN:
+    allow_origins.append(FRONTEND_ORIGIN)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5500"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
