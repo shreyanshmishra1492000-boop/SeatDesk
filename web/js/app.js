@@ -122,19 +122,16 @@ function loadTrips(updateMessage = true) {
     });
 }
 
-function setAuthView(isSignedIn) {
-  const email = document.getElementById("email");
-  const password = document.getElementById("password");
-  const signInButton = document.querySelector(".login-btn");
-  const signedInState = document.getElementById("signed-in-state");
-  email.hidden = isSignedIn;
-  password.hidden = isSignedIn;
-  signInButton.hidden = isSignedIn;
-  email.disabled = isSignedIn;
-  password.disabled = isSignedIn;
-  email.required = !isSignedIn;
-  password.required = !isSignedIn;
-  signedInState.hidden = !isSignedIn;
+function syncAuthUI() {
+  const token = localStorage.getItem("seatdesk_token");
+  const email = localStorage.getItem("seatdesk_email");
+  const isSignedIn = Boolean(token && email);
+  const loginForm = document.getElementById("login-form");
+  const userSession = document.getElementById("user-session");
+
+  loginForm.hidden = isSignedIn;
+  userSession.hidden = !isSignedIn;
+  document.getElementById("user-email-badge").textContent = isSignedIn ? email : "";
 }
 
 function closeOriginSuggestions() {
@@ -370,8 +367,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const suggestionList = document.getElementById("origin-suggestions");
   const seatGrid = document.getElementById("seat-grid");
   const seatModal = document.getElementById("seat-modal");
+  const signoutModal = document.getElementById("signout-modal");
+  const signoutButton = document.getElementById("signout-btn");
+  const closeSignoutModal = () => {
+    signoutModal.hidden = true;
+    signoutButton.focus();
+  };
 
-  setAuthView(Boolean(localStorage.getItem("seatdesk_token")));
+  syncAuthUI();
 
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -481,7 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (ok && data.access_token) {
           localStorage.setItem("seatdesk_token", data.access_token);
           localStorage.setItem("seatdesk_email", email);
-          setAuthView(true);
+          syncAuthUI();
           setMessage(`Logged in as ${email}`);
         } else {
           setMessage(typeof data.detail === "string" ? data.detail : "Login failed");
@@ -492,11 +495,26 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   });
 
-  document.getElementById("sign-out-btn").addEventListener("click", () => {
+  signoutButton.addEventListener("click", () => {
+    signoutModal.hidden = false;
+    document.getElementById("cancel-signout-btn").focus();
+  });
+
+  document.getElementById("cancel-signout-btn").addEventListener("click", closeSignoutModal);
+  signoutModal.addEventListener("click", (event) => {
+    if (event.target === signoutModal) {
+      closeSignoutModal();
+    }
+  });
+  document.getElementById("confirm-signout-btn").addEventListener("click", () => {
     localStorage.removeItem("seatdesk_token");
     localStorage.removeItem("seatdesk_email");
-    setAuthView(false);
-    setMessage("Signed out");
+    signoutModal.hidden = true;
+    if (!seatModal.hidden) {
+      closeSeatModal();
+    }
+    syncAuthUI();
+    setMessage("Signed out successfully");
   });
 
   tripList.addEventListener("click", (event) => {
@@ -575,8 +593,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !seatModal.hidden) {
-      closeSeatModal();
+    if (event.key === "Escape") {
+      if (!signoutModal.hidden) {
+        closeSignoutModal();
+      } else if (!seatModal.hidden) {
+        closeSeatModal();
+      }
     }
   });
 

@@ -160,29 +160,21 @@ input::placeholder {
   transform: translateY(-1px);
 }
 
-.signed-in-state {
+.user-session {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
-.signed-in-badge {
+.user-email-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
   padding: 0.48rem 0.75rem;
   border-radius: 999px;
-  color: #166534;
-  background: #f0fdf4;
+  color: #334155;
+  background: #f1f5f9;
   font-size: 0.8rem;
   font-weight: 700;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
 }
 
 .sign-out-btn {
@@ -196,6 +188,78 @@ input::placeholder {
 
 .sign-out-btn:hover {
   color: #0f172a;
+}
+
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.confirm-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
+}
+
+.confirm-card h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.confirm-text {
+  margin: 0.7rem 0 1.35rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.btn-secondary,
+.btn-danger {
+  min-height: 40px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.btn-secondary {
+  border-color: #cbd5e1;
+  color: #334155;
+  background: #f8fafc;
+}
+
+.btn-secondary:hover {
+  border-color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.btn-danger {
+  color: #fff;
+  background: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
 }
 
 main {
@@ -1081,7 +1145,7 @@ main {
     width: auto;
   }
 
-  .signed-in-state {
+  .user-session {
     width: 100%;
     justify-content: space-between;
   }
