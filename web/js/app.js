@@ -1,5 +1,6 @@
 const pageLimit = 8;
 const cities = ["Bengaluru", "Chennai", "Hyderabad", "Pune", "Mumbai", "Goa"];
+const imageCities = new Set(["bengaluru", "chennai", "hyderabad", "pune", "mumbai", "goa"]);
 let currentOrigin = "";
 let currentDestination = "";
 let currentMaxFare = "";
@@ -25,6 +26,16 @@ function appendTextElement(parent, tagName, className, text) {
   return element;
 }
 
+function getCityImagePath(cityName, variantIndex = 0) {
+  let city = typeof cityName === "string" ? cityName.trim().toLowerCase() : "";
+  if (!imageCities.has(city)) {
+    city = "bengaluru";
+  }
+  const suffixes = ["", "1", "2", "3"];
+  const suffix = suffixes[Math.abs(Number(variantIndex) || 0) % suffixes.length];
+  return `./images/${city}${suffix}.jpg`;
+}
+
 function renderTrips(items) {
   const tripList = document.getElementById("trip-list");
   tripList.replaceChildren();
@@ -39,22 +50,36 @@ function renderTrips(items) {
     const card = document.createElement("article");
     card.className = "trip-card";
 
-    appendTextElement(card, "h3", "", `${trip.origin} to ${trip.destination}`);
-    appendTextElement(card, "p", "trip-operator", `${trip.operator} · ${trip.bus_type}`);
-    appendTextElement(card, "p", "", trip.departure_at);
+    const banner = document.createElement("div");
+    banner.className = "trip-banner";
+    const bannerImage = document.createElement("img");
+    bannerImage.className = "trip-banner-img";
+    bannerImage.src = getCityImagePath(trip.destination, trip.id);
+    bannerImage.alt = `${trip.destination} destination view`;
+    bannerImage.loading = "lazy";
+    banner.appendChild(bannerImage);
+    appendTextElement(banner, "span", "bus-badge", trip.bus_type);
+    card.appendChild(banner);
+
+    const body = document.createElement("div");
+    body.className = "trip-body";
+    appendTextElement(body, "h3", "", `${trip.origin} to ${trip.destination}`);
+    appendTextElement(body, "p", "trip-operator", trip.operator);
+    appendTextElement(body, "p", "", trip.departure_at);
 
     const meta = document.createElement("div");
     meta.className = "trip-meta";
     appendTextElement(meta, "p", "trip-fare", `₹${trip.fare_inr}`);
     appendTextElement(meta, "p", "trip-seats", `${trip.seats_left} seats left`);
-    card.appendChild(meta);
+    body.appendChild(meta);
 
     const button = document.createElement("button");
     button.type = "button";
     button.className = "book-btn";
     button.textContent = "Choose seats";
     button.setAttribute("data-trip-id", String(trip.id));
-    card.appendChild(button);
+    body.appendChild(button);
+    card.appendChild(body);
     tripList.appendChild(card);
     tripsById.set(String(trip.id), trip);
   });
@@ -328,6 +353,9 @@ function openSeatModal(trip) {
   currentTrip = trip;
   chosenSeats = [];
   document.getElementById("ticket-card").hidden = true;
+  const destinationImage = document.getElementById("modal-destination-image");
+  destinationImage.src = getCityImagePath(trip.destination, trip.id);
+  destinationImage.alt = `${trip.destination} destination view`;
   document.getElementById("modal-trip-details").textContent =
     `${trip.origin} → ${trip.destination} · ${trip.operator} · ${trip.departure_at}`;
   renderSeatGrid(trip);
@@ -369,6 +397,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const seatModal = document.getElementById("seat-modal");
   const signoutModal = document.getElementById("signout-modal");
   const signoutButton = document.getElementById("signout-btn");
+  document.querySelectorAll(".dest-tile").forEach((tile) => {
+    const image = tile.querySelector("img");
+    if (image) {
+      image.src = getCityImagePath(tile.getAttribute("data-city"), 0);
+    }
+  });
   const closeSignoutModal = () => {
     signoutModal.hidden = true;
     signoutButton.focus();
@@ -456,6 +490,22 @@ document.addEventListener("DOMContentLoaded", () => {
     currentOrigin = originInput.value.trim();
     currentDestination = document.getElementById("destination").value.trim();
     currentMaxFare = document.getElementById("max-fare").value.trim();
+    currentPage = 1;
+    closeOriginSuggestions();
+    loadTrips(true);
+  });
+
+  document.getElementById("destination-cards").addEventListener("click", (event) => {
+    const tile = event.target instanceof Element ? event.target.closest(".dest-tile") : null;
+    if (!tile) {
+      return;
+    }
+
+    const city = tile.getAttribute("data-city");
+    document.getElementById("destination").value = city;
+    originInput.value = "";
+    currentOrigin = "";
+    currentDestination = city;
     currentPage = 1;
     closeOriginSuggestions();
     loadTrips(true);

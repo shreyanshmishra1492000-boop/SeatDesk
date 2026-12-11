@@ -93,6 +93,41 @@
           </div>
         </section>
 
+        <section class="destinations-section" aria-label="Popular destinations">
+          <div class="destinations-heading">
+            <div>
+              <h2>Popular Destinations</h2>
+              <p>Click any city to explore outbound or inbound coaches</p>
+            </div>
+          </div>
+          <div id="destination-cards" class="destination-grid">
+            <button type="button" class="dest-tile" data-city="Bengaluru">
+              <img src="./images/bengaluru.jpg" alt="Bengaluru">
+              <span class="dest-tile-copy"><strong>Bengaluru</strong><span>Explore city routes</span></span>
+            </button>
+            <button type="button" class="dest-tile" data-city="Chennai">
+              <img src="./images/chennai.jpg" alt="Chennai">
+              <span class="dest-tile-copy"><strong>Chennai</strong><span>Explore city routes</span></span>
+            </button>
+            <button type="button" class="dest-tile" data-city="Hyderabad">
+              <img src="./images/hyderabad.jpg" alt="Hyderabad">
+              <span class="dest-tile-copy"><strong>Hyderabad</strong><span>Explore city routes</span></span>
+            </button>
+            <button type="button" class="dest-tile" data-city="Pune">
+              <img src="./images/pune.jpg" alt="Pune">
+              <span class="dest-tile-copy"><strong>Pune</strong><span>Explore city routes</span></span>
+            </button>
+            <button type="button" class="dest-tile" data-city="Mumbai">
+              <img src="./images/mumbai.jpg" alt="Mumbai">
+              <span class="dest-tile-copy"><strong>Mumbai</strong><span>Explore city routes</span></span>
+            </button>
+            <button type="button" class="dest-tile" data-city="Goa">
+              <img src="./images/goa.jpg" alt="Goa">
+              <span class="dest-tile-copy"><strong>Goa</strong><span>Explore city routes</span></span>
+            </button>
+          </div>
+        </section>
+
         <p id="message" role="status" aria-live="polite"></p>
         <section id="trip-list" aria-label="Available bus trips"></section>
         <nav id="pagination" class="pagination-bar" aria-label="Trip pages"></nav>
@@ -103,10 +138,13 @@
       <div class="modal-backdrop" data-close-modal></div>
       <div class="seat-dialog">
         <div class="modal-heading">
-          <div>
-            <p class="section-kicker">YOUR JOURNEY</p>
-            <h2 id="seat-modal-title">Choose your seat</h2>
-            <p id="modal-trip-details" class="modal-trip-details"></p>
+          <div class="modal-heading-main">
+            <img id="modal-destination-image" class="modal-destination-image" src="./images/bengaluru.jpg" alt="">
+            <div>
+              <p class="section-kicker">YOUR JOURNEY</p>
+              <h2 id="seat-modal-title">Choose your seat</h2>
+              <p id="modal-trip-details" class="modal-trip-details"></p>
+            </div>
           </div>
           <button id="close-seat-modal" class="modal-close-btn" type="button" aria-label="Close seat selection">×</button>
         </div>
