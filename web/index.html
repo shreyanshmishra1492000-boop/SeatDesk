@@ -3,28 +3,170 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SeatDesk</title>
+    <meta name="theme-color" content="#0284c7">
+    <title>SeatDesk | Intercity Bus Desk</title>
     <link rel="stylesheet" href="./css/style.css">
   </head>
   <body>
     <header class="navbar">
-      <h1>SeatDesk</h1>
-      <form id="login-form">
-        <input id="email" name="email" type="email" placeholder="Email" required>
-        <input id="password" name="password" type="password" placeholder="Password" required>
-        <button type="submit">Sign in</button>
+      <a class="brand" href="#" aria-label="SeatDesk home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy">
+          <strong>SeatDesk</strong>
+          <span>Intercity Bus Desk</span>
+        </span>
+      </a>
+      <form id="login-form" class="login-form">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+        <label class="sr-only" for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button class="login-btn" type="submit">Sign in</button>
+        <div id="signed-in-state" class="signed-in-state" hidden>
+          <span class="signed-in-badge"><span class="status-dot"></span> Signed in</span>
+          <button id="sign-out-btn" class="sign-out-btn" type="button">Sign out</button>
+        </div>
       </form>
     </header>
+
     <main>
-      <form id="search-form">
-        <input id="origin" name="origin" type="text" placeholder="Origin">
-        <input id="destination" name="destination" type="text" placeholder="Destination">
-        <input id="max-fare" name="max_fare" type="text" placeholder="Max fare (INR)">
-        <button type="submit">Search</button>
-      </form>
-      <p id="message" role="status"></p>
-      <section id="trip-list"></section>
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="eyebrow">YOUR NEXT CITY IS CLOSER</p>
+          <h1>Find a route, let's make a journey.</h1>
+          <p class="hero-subtitle">Search intercity coaches, pick your preferred seat, and hold tickets instantly.</p>
+        </div>
+        <div class="hero-decoration hero-decoration-one" aria-hidden="true"></div>
+        <div class="hero-decoration hero-decoration-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="search-card" aria-label="Search bus routes">
+        <form id="search-form">
+          <div class="route-fields">
+            <div class="field-group">
+              <label for="origin">Leaving From</label>
+              <div class="input-with-icon">
+                <span class="field-icon origin-icon" aria-hidden="true"></span>
+                <input id="origin" name="origin" type="text" placeholder="Leaving From (e.g. Bengaluru)" autocomplete="off" aria-controls="origin-suggestions" aria-expanded="false">
+              </div>
+              <ul id="origin-suggestions" class="suggestions-dropdown" hidden></ul>
+            </div>
+            <button id="swap-routes-btn" class="swap-routes-btn" type="button" aria-label="Swap origin and destination">
+              <span aria-hidden="true">⇄</span>
+            </button>
+            <div class="field-group">
+              <label for="destination">Destination</label>
+              <div class="input-with-icon">
+                <span class="field-icon destination-icon" aria-hidden="true"></span>
+                <input id="destination" name="destination" type="text" placeholder="Destination (e.g. Chennai)" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="search-secondary-row">
+            <div class="field-group fare-field">
+              <label for="max-fare">Your budget</label>
+              <div class="input-with-icon">
+                <span class="fare-symbol" aria-hidden="true">₹</span>
+                <input id="max-fare" name="max_fare" type="text" inputmode="numeric" placeholder="Max Fare (INR)">
+              </div>
+            </div>
+            <button class="search-btn" type="submit">
+              <span class="search-icon" aria-hidden="true"></span>
+              Find Buses
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div class="results-shell">
+        <section class="results-heading" aria-label="Quick route filters">
+          <div>
+            <p class="section-kicker">PLAN YOUR NEXT RIDE</p>
+            <h2>Popular routes</h2>
+          </div>
+          <div class="quick-filters">
+            <button class="filter-chip" type="button" data-filter="all">All Routes</button>
+            <button class="filter-chip" type="button" data-origin="Bengaluru" data-destination="Chennai">Bengaluru → Chennai</button>
+            <button class="filter-chip" type="button" data-origin="Pune" data-destination="Goa">Pune → Goa</button>
+            <button class="filter-chip" type="button" data-origin="Hyderabad" data-destination="Pune">Hyderabad → Pune</button>
+            <button class="filter-chip" type="button" data-max-fare="600">Under INR 600</button>
+          </div>
+        </section>
+
+        <p id="message" role="status" aria-live="polite"></p>
+        <section id="trip-list" aria-label="Available bus trips"></section>
+        <nav id="pagination" class="pagination-bar" aria-label="Trip pages"></nav>
+      </div>
     </main>
+
+    <section id="seat-modal" class="seat-modal" hidden aria-labelledby="seat-modal-title" aria-modal="true" role="dialog">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="seat-dialog">
+        <div class="modal-heading">
+          <div>
+            <p class="section-kicker">YOUR JOURNEY</p>
+            <h2 id="seat-modal-title">Choose your seat</h2>
+            <p id="modal-trip-details" class="modal-trip-details"></p>
+          </div>
+          <button id="close-seat-modal" class="modal-close-btn" type="button" aria-label="Close seat selection">×</button>
+        </div>
+
+        <div class="seat-selection-layout">
+          <div class="coach-panel">
+            <div class="coach-label">
+              <span aria-hidden="true">◉</span>
+              <span>FRONT OF COACH</span>
+            </div>
+            <div id="seat-grid" class="seat-grid" aria-label="Coach seat map"></div>
+            <div class="seat-legend">
+              <span><i class="legend-swatch available"></i>Available</span>
+              <span><i class="legend-swatch booked"></i>Booked</span>
+              <span><i class="legend-swatch chosen"></i>Chosen</span>
+            </div>
+          </div>
+          <div class="booking-side-panel">
+            <div class="selection-summary">
+              <p class="section-kicker">YOUR SELECTION</p>
+              <h3>Seats & fare</h3>
+              <p id="selected-seat-label" class="selected-seat-label">Select up to 6 seats</p>
+              <div class="fare-total">
+                <span>Total fare</span>
+                <strong id="selected-total">₹0</strong>
+              </div>
+              <button id="confirm-seat-btn" class="search-btn confirm-seat-btn" type="button" disabled>Confirm &amp; Hold Seat</button>
+              <p class="hold-note">Your seats are held after confirmation.</p>
+            </div>
+            <article id="ticket-card" class="ticket-card" hidden>
+              <div class="ticket-topline">
+                <div>
+                  <p class="ticket-kicker">SEATDESK BOARDING PASS</p>
+                  <h3>Your Ticket</h3>
+                </div>
+                <span class="ticket-stamp" aria-hidden="true">SD</span>
+              </div>
+              <div class="ticket-route">
+                <div>
+                  <span class="ticket-label">ROUTE</span>
+                  <strong id="ticket-route"></strong>
+                </div>
+                <span class="route-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="ticket-details">
+                <div><span class="ticket-label">BOOKING ID</span><strong id="booking-id">#111</strong></div>
+                <div><span class="ticket-label">DEPARTURE</span><strong id="ticket-departure"></strong></div>
+                <div><span class="ticket-label">SEAT NUMBERS</span><strong id="ticket-seats"></strong></div>
+                <div><span class="ticket-label">PASSENGER</span><strong id="ticket-email"></strong></div>
+              </div>
+              <div class="ticket-total">
+                <span>Total amount</span>
+                <strong id="ticket-amount"></strong>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <script src="./js/api.js"></script>
     <script src="./js/app.js"></script>
   </body>
