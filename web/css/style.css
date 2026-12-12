@@ -1,10 +1,24 @@
 :root {
   color-scheme: light;
+  --bg-page: #f1f5f9;
+  --bg-surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #0f172a;
-  background: #f1f5f9;
+  color: var(--text-main);
+  background: var(--bg-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0b0f17;
+  --bg-surface: #141923;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.1);
 }
 
 * {
@@ -14,8 +28,8 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--bg-page);
+  color: var(--text-main);
 }
 
 body.modal-open {
@@ -164,6 +178,33 @@ input::placeholder {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  color: #0284c7;
+  background: #f1f5f9;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+}
+
+.theme-toggle-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .user-email-badge {
@@ -688,6 +729,7 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  isolation: isolate;
 }
 
 .trip-card {
@@ -696,7 +738,6 @@ main {
   min-height: 340px;
   flex-direction: column;
   padding: 0;
-  overflow: hidden;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   background: #fff;
@@ -715,6 +756,7 @@ main {
   height: 120px;
   flex: 0 0 auto;
   overflow: hidden;
+  border-radius: 15px 15px 0 0;
   background: #dbeafe;
 }
 
@@ -1279,6 +1321,10 @@ main {
     justify-content: space-between;
   }
 
+  .theme-toggle-btn {
+    align-self: flex-end;
+  }
+
   .hero-section {
     min-height: 305px;
     border-radius: 0 0 34% 4% / 0 0 9% 3%;
@@ -1370,6 +1416,143 @@ main {
   .seat-grid {
     max-height: 290px;
   }
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+  color: #f43f5e;
+  background: #1e232d;
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+  background: #292f3b;
+  box-shadow: 0 5px 14px rgb(0 0 0 / 28%);
+}
+
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .search-card,
+html[data-theme="dark"] .seat-card,
+html[data-theme="dark"] .confirm-card,
+html[data-theme="dark"] .suggestions-dropdown {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #141923;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] .login-form input,
+html[data-theme="dark"] .input-with-icon input {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  background-color: #0f141d;
+}
+
+html[data-theme="dark"] input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .brand-copy span,
+html[data-theme="dark"] .sign-out-btn,
+html[data-theme="dark"] .field-group label,
+html[data-theme="dark"] .confirm-text,
+html[data-theme="dark"] .suggestion-option {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .user-email-badge,
+html[data-theme="dark"] .suggestion-option:hover,
+html[data-theme="dark"] .suggestion-option:focus-visible {
+  color: var(--text-main);
+  background: #1e232d;
+}
+
+html[data-theme="dark"] .confirm-card h3 {
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .trip-card {
+  position: relative;
+  z-index: 1;
+  background-color: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+html[data-theme="dark"] .trip-card::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 26px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  filter: blur(18px);
+  background: radial-gradient(240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.5) 45%, transparent 75%);
+}
+
+html[data-theme="dark"] .trip-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 34px rgba(255, 255, 255, 0.45), 0 12px 28px rgba(0, 0, 0, 0.75);
+}
+
+html[data-theme="dark"] .trip-card:hover::before {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .trip-banner {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background-color: #141923;
+}
+
+html[data-theme="dark"] .trip-body {
+  position: relative;
+  z-index: 2;
+  background-color: #141923;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+  border-radius: 0 0 15px 15px;
+}
+
+html[data-theme="dark"] .trip-body h3 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .trip-body .trip-operator {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .trip-body > p:not(.trip-operator),
+html[data-theme="dark"] .trip-body .trip-seats {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .trip-body .trip-fare {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .dest-tile::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05) 45%, transparent 75%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+html[data-theme="dark"] .dest-tile:hover::before {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .dest-tile-copy {
+  z-index: 2;
 }
 
 @media (max-width: 380px) {
