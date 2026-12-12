@@ -1439,21 +1439,51 @@ html[data-theme="dark"] .suggestions-dropdown {
   background-size: 16px 16px;
 }
 
-html[data-theme="dark"] input,
-html[data-theme="dark"] .login-form input,
-html[data-theme="dark"] .input-with-icon input {
-  border-color: rgba(255, 255, 255, 0.16);
+html[data-theme="dark"] .navbar .brand-copy strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .navbar .brand-copy span {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .navbar .sign-out-btn,
+html[data-theme="dark"] .navbar .user-email-badge {
   color: #f8fafc;
-  background-color: #0f141d;
 }
 
-html[data-theme="dark"] input::placeholder {
-  color: #94a3b8;
+html[data-theme="dark"] .search-card label {
+  color: #ffffff;
+  font-weight: 600;
 }
 
-html[data-theme="dark"] .brand-copy span,
-html[data-theme="dark"] .sign-out-btn,
-html[data-theme="dark"] .field-group label,
+html[data-theme="dark"] .navbar input,
+html[data-theme="dark"] .search-card input {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  background-color: #0b0f17;
+}
+
+html[data-theme="dark"] .navbar input::placeholder,
+html[data-theme="dark"] .search-card input::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+html[data-theme="dark"] #swap-routes-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] #swap-routes-btn:hover {
+  background-color: #334155;
+}
+
+html[data-theme="dark"] .sign-out-btn:hover {
+  color: #ffffff;
+}
+
 html[data-theme="dark"] .confirm-text,
 html[data-theme="dark"] .suggestion-option {
   color: var(--text-muted);
