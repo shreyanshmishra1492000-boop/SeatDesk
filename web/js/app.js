@@ -387,6 +387,27 @@ function showTicket(data) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("seatdesk_theme");
+  const activeTheme = savedTheme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", activeTheme);
+
+  const themeToggleButton = document.getElementById("theme-toggle-btn");
+  const setThemeIcon = (theme) => {
+    themeToggleButton.innerHTML = theme === "dark"
+      ? '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+      : '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>';
+    const nextModeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeToggleButton.setAttribute("aria-label", nextModeLabel);
+    themeToggleButton.title = nextModeLabel;
+  };
+  setThemeIcon(activeTheme);
+  themeToggleButton.addEventListener("click", () => {
+    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    localStorage.setItem("seatdesk_theme", nextTheme);
+    setThemeIcon(nextTheme);
+  });
+
   const searchForm = document.getElementById("search-form");
   const loginForm = document.getElementById("login-form");
   const tripList = document.getElementById("trip-list");
@@ -397,6 +418,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const seatModal = document.getElementById("seat-modal");
   const signoutModal = document.getElementById("signout-modal");
   const signoutButton = document.getElementById("signout-btn");
+  tripList.addEventListener("mousemove", (event) => {
+    const card = event.target instanceof Element ? event.target.closest(".trip-card") : null;
+    if (!card) {
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+  });
+  document.getElementById("destination-cards").addEventListener("mousemove", (event) => {
+    const tile = event.target instanceof Element ? event.target.closest(".dest-tile") : null;
+    if (!tile) {
+      return;
+    }
+    const rect = tile.getBoundingClientRect();
+    tile.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    tile.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+  });
   document.querySelectorAll(".dest-tile").forEach((tile) => {
     const image = tile.querySelector("img");
     if (image) {
