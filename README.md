@@ -1,3 +1,19 @@
+## Live Demo
+Resource	Link
+Live Web Client	https://seat-desk-pi.vercel.app
+Live Backend API	https://seatdesk-backend.onrender.com
+Interactive Swagger Docs	https://seatdesk-backend.onrender.com/docs
+Evaluation Repository (main)	https://github.com/shreyanshmishra1492000-boop/SeatDesk/tree/main
+Demo Accounts
+All seeded accounts use the deterministic password defined in seed_data.py:
+
+## DEMO_PASSWORD = SeatDesk@2026
+Role	Email
+Passenger	diya@mail.test
+Passenger	aarav@mail.test
+Conductor	conductor.one@seatdesk.test
+Operator	ops.manager@seatdesk.test
+
 ## Run
 
 From a clean clone:
